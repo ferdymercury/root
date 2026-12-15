@@ -20,7 +20,11 @@
 #pragma GCC diagnostic push
 #pragma GCC diagnostic ignored "-Wshadow"
 #endif
-#include "CDT/CDT.h"
+#if __has_include(<CDT/CDT.h>) // Debian's libcdtcpp-dev, and ROOT_BUILTIN_CDT, encapsulate all installed headers into a subfolder since they are rather generic
+  #include <CDT/CDT.h>
+#else
+  #include <CDT.h> // default location if you make-install from upstream git repository
+#else
 #if defined(__GNUC__)
 #pragma GCC diagnostic pop
 #endif
